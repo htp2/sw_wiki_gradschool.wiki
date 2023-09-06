@@ -15,7 +15,13 @@ The saw package has a ros node which can be started with:
 
 ```rosrun atracsys_ros atracsys_json```
 
-You will have to pass in some information like the config file or ip address if you are using a non-standard one, use the ```-h``` help tag for more info.
+You will have to pass in some information like the config file or ip address if you are using a non-standard one, use the ```-h``` help tag for more info. 
+
+NOTE: If you run without a config file, it will start up and track stray markers, but is pretty much useless unless you pass in the config file to specify tools (i.e. tracker bodies). 
+
+Once a tracker body is specified in the config file, it will appear in the "Tools" tab of the UI, and you will be able to see if it is being tracked (axes will update, color red -> green and position appears beneath). The transform from the optical tracker frame to the tool frame is published as tool_name/measured_cp and the transform gets sent to tf between frames "atracsys" and "tool_name.
+
+NOTE: I noticed that at least with the sawNDITracker, putting in an excessive amount of tools can slightly slow down computation, so just beware of having a massive config file with all bodies if you are trying to do realtime critical work. (It is very easy to just make a json for your specific application that just has the tools you need!)
 
 # Tool Maker
 
