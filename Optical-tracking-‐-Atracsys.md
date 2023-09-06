@@ -1,5 +1,7 @@
 We use the ros-wrapped sawAtracsysFusionTrack. It's really easy, has nice features, pubs to topics and tf! https://github.com/jhu-saw/sawAtracsysFusionTrack
 
+**IMPORTANT: USE THE DEVEL BRANCHES**
+
 You need to pass it json config files, not ini. It's easy to do the conversion. ini are text files so you can open and copy/paste. Just look at an example and you can figure it out quickly (either here or in the shared folder in that repo)
 
 I encourage use of the saw packages for working with optical trackers (whether it be the older Polaris trackers (https://github.com/jhu-saw/sawNDITracker) or the new Atracsys). These are maintained by Anton in the LCSR. They require CISST as a dependency, but make use of the cisst-ros bridge to act to a user as if they are just ros nodes / components.
