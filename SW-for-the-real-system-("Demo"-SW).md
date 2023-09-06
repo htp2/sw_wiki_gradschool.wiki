@@ -2,8 +2,18 @@ NOTE: Almost all of these scripts have things print to the terminal and/or requi
 Sometimes when you start a launch file with many things in it, it can be hard to see these messages.
 If you run into this issue, remove the demo script from the launch file, and then run it in a different terminal
 
-
+# Optical Tracker
+See this page:
 https://github.com/htp2/sw_wiki_gradschool/wiki/Optical-tracking-%E2%80%90-Atracsys
+
+# UR Robots
+Without exaggeration, there are probably at least 10 different ways you can control the UR robots. Nowadays with ROS2 there is pretty good support directly from the company for control, this wasn't the case when the original BIGSS SW was written or later with ROS1 implementation. Previous folks in the lab (e.g. I think Ryan Murphy primarily) did their own CISST-based interface with the CB2 UR Robots (it lives in https://git.lcsr.jhu.edu/bigss/util/-/tree/devel/universalRobot). However, I switched over to using the sawUniversalRobot package (for which there is both a ROS1 and ROS2 implementation). This was written primarily by (and actively maintained) by Dr. Kazanzides and has worked well for me (https://github.com/jhu-saw/sawUniversalRobot). It uses the crtk convention for topic naming, which is very useful.
+
+As an example, see the following for how to set params such as ip address, rate, etc.
+
+```roslaunch curved_drilling bayview_ur10e.launch```
+
+Cartesian and joint level commands and info are exposed to ros topics using the crtk convention (https://github.com/collaborative-robotics/documentation/wiki/Robot-API)
 
 # Handeye calibration
 The handeye routine utilizes an axxb solver from (I think?) Ryan Murphy, it's also had some work by (Shahriar?/Rachel?) to make it more "friendly" (it uses Eigen for some of the calculations internally.) As such, the routine runs in c++. There's a launch file that will run it for you. You might need to change hardcoded names, num markers, etc. in the launch file. It will prompt you to move the robot around manually, and collect data at each point. A file handeye_X.txt and handeye_data.txt are created. X gives you the transformation from robot eef to the tool marker. 
