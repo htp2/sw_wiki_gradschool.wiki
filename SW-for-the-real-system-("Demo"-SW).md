@@ -2,6 +2,10 @@ NOTE: Almost all of these scripts have things print to the terminal and/or requi
 Sometimes when you start a launch file with many things in it, it can be hard to see these messages.
 If you run into this issue, remove the demo script from the launch file, and then run it in a different terminal
 
+# Getting Started:
+The most complete version of SW that runs on the real system is in the curved_drilling repo (https://git.lcsr.jhu.edu/bigss/curved_drilling)
+As of writing the newest version of the code was in a branch called simple_handoff, but that may have been pushed to main by the time you see this. Go through the README.md to pull all of the dependencies and get started.
+
 # Optical Tracker
 See this page:
 https://github.com/htp2/sw_wiki_gradschool/wiki/Optical-tracking-%E2%80%90-Atracsys
