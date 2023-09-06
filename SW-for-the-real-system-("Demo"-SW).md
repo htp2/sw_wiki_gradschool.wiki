@@ -15,6 +15,8 @@ As an example, see the following for how to set params such as ip address, rate,
 
 Cartesian and joint level commands and info are exposed to ros topics using the crtk convention (https://github.com/collaborative-robotics/documentation/wiki/Robot-API)
 
+NOTE: On the newer e-series robots, the robot state information will always be able to be read and published no matter the robot mode, however, in order to issue commands to the robot, it must be in the Remote Control mode (as opposed to "local") which can be set via the teach pendant. If you change the mode, you likely will need to restart the ROS node.
+
 # Handeye calibration
 The handeye routine utilizes an axxb solver from (I think?) Ryan Murphy, it's also had some work by (Shahriar?/Rachel?) to make it more "friendly" (it uses Eigen for some of the calculations internally.) As such, the routine runs in c++. There's a launch file that will run it for you. You might need to change hardcoded names, num markers, etc. in the launch file. It will prompt you to move the robot around manually, and collect data at each point. A file handeye_X.txt and handeye_data.txt are created. X gives you the transformation from robot eef to the tool marker. 
 
