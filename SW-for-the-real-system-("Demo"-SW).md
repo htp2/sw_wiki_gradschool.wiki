@@ -6,11 +6,16 @@ If you run into this issue, remove the demo script from the launch file, and the
 The most complete version of SW that runs on the real system is in the curved_drilling repo (https://git.lcsr.jhu.edu/bigss/curved_drilling)
 As of writing the newest version of the code was in a branch called simple_handoff, but that may have been pushed to main by the time you see this. Go through the README.md to pull all of the dependencies and get started.
 
-# Optical Tracker
+# System Components
+
+## Continuum Manipulator (CM) Actuation
+We will control the actuation unit (as well as the roll actuator if desired) via a CAN serial interface. See this page:
+
+## Optical Tracker
 See this page:
 https://github.com/htp2/sw_wiki_gradschool/wiki/Optical-tracking-%E2%80%90-Atracsys
 
-# UR Robots
+## UR Robots
 Without exaggeration, there are probably at least 10 different ways you can control the UR robots. Nowadays with ROS2 there is pretty good support directly from the company for control, this wasn't the case when the original BIGSS SW was written or later with ROS1 implementation. Previous folks in the lab (e.g. I think Ryan Murphy primarily) did their own CISST-based interface with the CB2 UR Robots (it lives in https://git.lcsr.jhu.edu/bigss/util/-/tree/devel/universalRobot). However, I switched over to using the sawUniversalRobot package (for which there is both a ROS1 and ROS2 implementation). This was written primarily by (and actively maintained) by Dr. Kazanzides and has worked well for me (https://github.com/jhu-saw/sawUniversalRobot). It uses the crtk convention for topic naming, which is very useful.
 
 As an example, see the following for how to set params such as ip address, rate, etc.
