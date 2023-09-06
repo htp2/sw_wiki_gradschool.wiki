@@ -2,4 +2,4 @@ Anton has implemented some nice info that comes essentially "for free" with any 
 
 ![image](https://github.com/htp2/sw_wiki_gradschool/assets/17507145/259464e7-7af8-43ca-9fd3-3ddb74098875)
 
-It is also often published as a ros topic to <ns>/period_statistics
+It is also often published as a ros topic to stats/<ns>/period_statistics
