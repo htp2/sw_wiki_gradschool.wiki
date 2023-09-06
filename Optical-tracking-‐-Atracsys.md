@@ -11,6 +11,9 @@ I encourage use of the saw packages for working with optical trackers (whether i
 I was finishing up just as ROS2 was taking precedence over ROS1, so most of my examples use ROS1. However, they could be easily converted, and one nice thing about these saw packages for the optical tracker is that there is both a ros1 and ros2 cisst bridge, so you can use it pretty easily with both old and new software! NOTE: If a specific saw package does not have a ROS2 equivalent, it likely can be *VERY* easily done with a kind ask to the maintainer (e.g. Anton) or by looking at another saw package that has both ROS1 and ROS2 versions (e.g. the sawNDITracker) if you want/need to do it yourself.
 
 # Basic Info
+
+NOTE: At time of writing, the follow error/warning message ```Error: 13``` will sometimes get spammed to the terminal when using the Atracsys. It doesn't stop things from working, but can be annoying in that it fills up the terminal and you may miss other prints. If this hasn't been fixed at time of reading, ask your favorite research engineer for a favor and give them some coffee :)
+
 The saw package has a ros node which can be started with:
 
 ```rosrun atracsys_ros atracsys_json```
