@@ -2,23 +2,8 @@ NOTE: Almost all of these scripts have things print to the terminal and/or requi
 Sometimes when you start a launch file with many things in it, it can be hard to see these messages.
 If you run into this issue, remove the demo script from the launch file, and then run it in a different terminal
 
-# Tool Maker
 
-There is a tool_maker.py script in the sawAtracsysFusionTrack repo that can be useful for making very quick config files. I wouldn't recommend using them for real experiments, but they can be useful for testing. The script is in the scripts folder of the repo. 
-
-It requires that no markers are seen but the ones that will be in the tool. These will show up in the "Stray Markers" section of the gui.
-
-There is a launch file called demo_tool_maker.launch which wraps this and also starts the atracsys collection for you. You might need to change hardcoded names, num markers, etc. in the launch file.
-
-You can specify num markers, if planar, output location, etc.
-
-```roslaunch curved_drilling demo_tool_maker.launch```
-
-# Atracsys
-We use the ros-wrapped sawAtracsysFusionTrack. It's really easy, has nice features, pubs to topics and tf!
-
-You need to pass it json config files, not ini. It's easy to do the conversion. ini are text files so you can open and copy/paste. Just look at an example and you can figure it out quickly (either here or in the shared folder in that repo)
-
+https://github.com/htp2/sw_wiki_gradschool/wiki/Optical-tracking-%E2%80%90-Atracsys
 
 # Handeye calibration
 The handeye routine utilizes an axxb solver from (I think?) Ryan Murphy, it's also had some work by (Shahriar?/Rachel?) to make it more "friendly" (it uses Eigen for some of the calculations internally.) As such, the routine runs in c++. There's a launch file that will run it for you. You might need to change hardcoded names, num markers, etc. in the launch file. It will prompt you to move the robot around manually, and collect data at each point. A file handeye_X.txt and handeye_data.txt are created. X gives you the transformation from robot eef to the tool marker. 
