@@ -31,6 +31,6 @@ It requires that no markers are seen but the ones that will be in the tool. Thes
 
 There is a launch file called demo_tool_maker.launch which wraps this and also starts the atracsys collection for you. You might need to change hardcoded names, num markers, etc. in the launch file.
 
-You can specify num markers, if planar, output location, etc.
+You can specify num markers, if planar, output location, etc. Take a look at the code (in the saw repo) or use the -h help tag for more info
 
 ```roslaunch curved_drilling demo_tool_maker.launch```
