@@ -1,3 +1,7 @@
+We use the ros-wrapped sawAtracsysFusionTrack. It's really easy, has nice features, pubs to topics and tf!
+
+You need to pass it json config files, not ini. It's easy to do the conversion. ini are text files so you can open and copy/paste. Just look at an example and you can figure it out quickly (either here or in the shared folder in that repo)
+
 I encourage use of the saw packages for working with optical trackers (whether it be the older Polaris trackers or the new Atracsys). These are maintained by Anton in the LCSR. They require CISST as a dependency, but make use of the cisst-ros bridge to act to a user as if they are just ros nodes / components.
 
 I was finishing up just as ROS2 was taking precedence over ROS1, so most of my examples use ROS1. However, they could be easily converted, and one nice thing about these saw packages for the optical tracker is that there is both a ros1 and ros2 cisst bridge, so you can use it pretty easily with both old and new software!
@@ -13,8 +17,3 @@ There is a launch file called demo_tool_maker.launch which wraps this and also s
 You can specify num markers, if planar, output location, etc.
 
 ```roslaunch curved_drilling demo_tool_maker.launch```
-
-# Atracsys
-We use the ros-wrapped sawAtracsysFusionTrack. It's really easy, has nice features, pubs to topics and tf!
-
-You need to pass it json config files, not ini. It's easy to do the conversion. ini are text files so you can open and copy/paste. Just look at an example and you can figure it out quickly (either here or in the shared folder in that repo)
