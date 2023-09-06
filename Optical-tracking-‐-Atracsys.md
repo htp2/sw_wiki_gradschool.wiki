@@ -20,7 +20,8 @@ The saw package has a ros node which can be started with:
 
 You will have to pass in some information like the config file or ip address if you are using a non-standard one, use the ```-h``` help tag for more info. 
 
-You can see an example of a launch file that includes some tools, etc at 
+You can see an example of a launch file that includes some tools, etc at:
+
 ```roslaunch curved_drilling bayview_atracsys_ft```
 
 NOTE: If you run without a config file, it will start up and track stray markers, but is pretty much useless unless you pass in the config file to specify tools (i.e. tracker bodies). 
