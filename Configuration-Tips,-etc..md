@@ -1,7 +1,13 @@
 A lot of these tips will likely be relevant only for a time, as things update quickly in the world of software development....
 
+# Editor, etc.
+
 I like Visual Studio Code https://code.visualstudio.com/
 
+## Tips
+- ctrl+Shift+V shows markdown (.md) files in preview mode, i.e. in pretty mode :)
+
+## Extensions
 Some extensions I like / have found useful:
 
 Gitlens (This is a great opensource project that let's you see inline "blame tags" to see when/who last made changes to the current line).
