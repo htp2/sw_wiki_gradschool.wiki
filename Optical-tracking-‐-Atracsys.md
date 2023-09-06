@@ -8,7 +8,14 @@ One important note: You need to pass it json config files, not ini. It's easy to
 
 I encourage use of the saw packages for working with optical trackers (whether it be the older Polaris trackers (https://github.com/jhu-saw/sawNDITracker) or the new Atracsys). These are maintained by Anton in the LCSR. They require CISST as a dependency, but make use of the cisst-ros bridge to act to a user as if they are just ros nodes / components.
 
-I was finishing up just as ROS2 was taking precedence over ROS1, so most of my examples use ROS1. However, they could be easily converted, and one nice thing about these saw packages for the optical tracker is that there is both a ros1 and ros2 cisst bridge, so you can use it pretty easily with both old and new software!
+I was finishing up just as ROS2 was taking precedence over ROS1, so most of my examples use ROS1. However, they could be easily converted, and one nice thing about these saw packages for the optical tracker is that there is both a ros1 and ros2 cisst bridge, so you can use it pretty easily with both old and new software! NOTE: If a specific saw package does not have a ROS2 equivalent, it likely can be *VERY* easily done with a kind ask to the maintainer (e.g. Anton) or by looking at another saw package that has both ROS1 and ROS2 versions (e.g. the sawNDITracker) if you want/need to do it yourself.
+
+# Basic Info
+The saw package has a ros node which can be started with:
+
+```rosrun atracsys_ros atracsys_json```
+
+You will have to pass in some information like the config file or ip address if you are using a non-standard one, use the ```-h``` help tag for more info.
 
 # Tool Maker
 
