@@ -29,3 +29,6 @@ So e.g. in the launch.json file you can put for example:
         }
     ]
 ```
+
+Random info about VSCode,
+If you make a workspace, it will create a hidden directory .vscode which will contain several config files including launch.json (where you can specify by writing or via the Debug UI different launch/debug configurations), settings.json (specific settings to that workspace which are easiest to configure using the settings UI), and if you are using the C/C++ plugin, it will create a c_cpp_properties.json file which is where you can go to make sure that Intellisense can find all of the files on your computer being referenced by #include. (i.e. this is where you go to get rid of all the red squiggles).
