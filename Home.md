@@ -2,9 +2,11 @@
 [[Software Directory]]
 
 # Tips / Tricks / Thoughts / Lessons Learned
-[[About Commandline Args]]
-[[Configuration Tips, etc.]]
-[[CISST SAW Period Statistics]]
+[About Commandline Args](https://github.com/htp2/sw_wiki_gradschool/wiki/About-Commandline-Args)
+
+[Configuration Tips, etc.](https://github.com/htp2/sw_wiki_gradschool/wiki/Configuration-Tips,-etc.)
+
+[CISST SAW Period Statistics](https://github.com/htp2/sw_wiki_gradschool/wiki/CISST---SAW-Period-Statistics)
 
 # Purpose
 This wiki is provided "as-is" as a resource to future students, researchers, engineers, etc. It contains an unofficial, loose collection of information and links to SW I created, edited, found useful, etc. during my PhD at Johns Hopkins University (JHU).
