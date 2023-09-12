@@ -79,6 +79,12 @@ Also, the best reference for pivot cal is Russ' slides https://ciis.lcsr.jhu.edu
 
 The idea is that you want to determine where a rotation axis is relative to some base frame. I suppose this could work for anything attached to a rotating axis, but the idea was to put a marker on a tool, and then spin the tool around a fixed axis (e.g. if inserted in a hole/drill guide). The axis should be output relative to the base frame., as well as the location of the center of the circle that rotating object's origin makes. There are also some nice graphs/code for circle fitting from a source I found online (link in the code)
 
+
+
+
+
+
+
 TODO: Finish
 
 # Actuation unit using CAN
