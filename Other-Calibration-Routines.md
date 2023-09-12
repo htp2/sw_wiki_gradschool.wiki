@@ -24,6 +24,8 @@ NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an o
 ```roslaunch curved_drilling utility_rot_axis_calibration.launch```
 Starts the robot and atracsys, assumes you have handeye_Y. You can specify the optical marker that will be rotating with -t and the frame you want the rotation axis relative to with -b. Output will provide a vector and point. The vector is a normal vector that defines the direction of the rotation axis. The point denotes a point on the axis (the circle center that the rotation is around). 
 
+As we saw with the pivot calibration, the base frame can be any frame tf knows about that is connected to the optical tracker frame
+
 To use this, follow the instructions that print out to the commandline. You will rotate some body with an optical tracker marker attached about an axis. The rotation does not need to be full. A circle will be fit and visualized. You may need to close graphs to continue.
 
 ```roslaunch curved_drilling utility_rot_axis_calibration_handheld.launch```
