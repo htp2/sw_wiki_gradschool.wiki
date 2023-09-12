@@ -62,6 +62,9 @@ This uses the handeye_Y data to estimate where the camera is relative to the rob
 * curved_drilling/scripts/utility_estimate_eef_from_optical_cal.py
 This uses handeye_X to show you where the optical tracker detects the end-effector of the robot to be. This can be compared to where the robot thinks its end effector is to determine how good the handeye is as you can detect the error between the robot FK and the FK using the handeye cal using some method such as ```rosrun tf_echo ur_eef ur_eer_from_optical```
 
+* utility_measured_cp_to_tf.py puts the outputs of the universal robot FK in tf for ease of comparison with atracsys/polaris (which do this by default)
+
+
 All of these transformations go to tf , which can be easily viewed in rviz.
 
 
