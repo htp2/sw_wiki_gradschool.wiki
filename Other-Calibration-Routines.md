@@ -14,6 +14,8 @@ With the atracsys, you can put the output pivot value (i.e. the vector from the 
 
 NOTE: You can use **_any_** frame that tf knows about (as long as it is connected to the optical tracker marker) as the base. So if you have done handeye and use e.g. the demo_estimate_camera_location_from_cal.launch utilities, you can find a pivot point in the robot base frame.
 
+Also, the best reference for pivot cal is Russ' slides https://ciis.lcsr.jhu.edu/lib/exe/fetch.php?media=courses:455-655:lectures:calibration.pdf
+
 ``` roslaunch curved_drilling curved_drilling utility_pivot_calibration_in_robot_frame.launch```
 
 # Rotation Axis
