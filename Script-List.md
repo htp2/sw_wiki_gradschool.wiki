@@ -34,7 +34,8 @@ This is a transformation matrix expressed as [R p] as space/tab separated values
 You probably also will want the "Y" matrix. i.e. the transformation from the robot base to the base marker. You can do this as a separate data collection using ```scripts/base_marker_calibration.py``` but the easiest way will be to use ```/home/bigss/BIGSS/catkin_ws/src/curved_drilling/scripts/utility_calculate_handeyeY_from_saved_data.py ```
 This just computes an estimate for Y from the data you collect using the handeye_calibration routine above.
 
-Really, at some point, someone should just integrate these two features into a single script.
+Really, at some point, someone should just integrate these two features into a single script. ( If you want to run the new data collection method, you can use launch file 
+demo_basemarker_calibration.launch)
 
 scripts:
 base_marker_calibration.py
@@ -51,10 +52,19 @@ This is a transformation matrix expressed as [R p] as space/tab separated values
 
 ## Using / Testing Handeye Values
 I made some scripts that allow you to "close the loop" using the handeye_Y transformation to put any newly tracked marker in the same reference frame as the robot. 
+``` roslaunch curved_drilling demo_estimate_camera_location_from_cal.launch```
 
+This launch file is meant to be run as an addition to any other launch file that brings up the robot and atracsys separately (e.g. for testing you can just use the handeye_cal launch file).
+
+This uses:  
+* curved_drilling/code/tf_estimator_optical_tracker_location.cpp
+This uses the handeye_Y data to estimate where the camera is relative to the robot, and then closes the kinematic loop for any new tracker body the camera sees
+* curved_drilling/scripts/utility_estimate_eef_from_optical_cal.py
+This uses handeye_X to show you where the optical tracker detects the end-effector of the robot to be. This can be compared to where the robot thinks its end effector is to determine how good the handeye is
+* 
 
 Additionally, you can check to see how the EEF location of the robot from its own forward kinematics compares to that estimated from the handeye matrices and optical tracker collection
-
+\curved_drilling/scripts/utility_estimate_eef_from_optical_cal.py
 
 cd_ros_ui.py
 cd_trajgen.py
