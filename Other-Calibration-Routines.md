@@ -10,6 +10,8 @@ This will use the optical tracker (e.g. atracsys). In the launch file you can sp
 
 To use this, follow the instructions that print out to the commandline. It should ask you to press a button to start collection. Then pivot the marker tool about a single point in the workspace.
 
+With the atracsys, you can put the output pivot value (i.e. the vector from the tool marker origin to the pivot point) into the ini/json file for that tool as the "pivot" value, which will then shift the reported origin of the marker to be at the pivot point of the tool (i.e. at its tip).
+
 # Rotation Axis
 utility_rot_axis_calibration.py
 
