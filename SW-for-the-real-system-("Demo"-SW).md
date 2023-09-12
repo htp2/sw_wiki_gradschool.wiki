@@ -31,7 +31,13 @@ NOTE: On the newer e-series robots, the robot state information will always be a
 
 [Handeye Calibration](https://github.com/htp2/sw_wiki_gradschool/wiki/Handeye-Calibration)
 
-# Demo: Match / Follow EEF orientation to marker orientation
+# Other Calibrations
+
+[Other Calibration Routines](https://github.com/htp2/sw_wiki_gradschool/wiki/Other-Calibration-Routines)
+
+# Demos
+
+## Demo: Match / Follow EEF orientation to marker orientation
 The idea here is to show an integration of the robot and optical tracker, it also requires handeye calibration to be completed. You will choose a marker body to act as the "goal" orientation for the robot, and then the robot will try to match that orientation as you move it around. The position will not move. 
 
 You run the launch file, then you will be prompted to get the reference / "zero" alignment and press enter to collect that. After that, pressing enter again will start robot movement. 
@@ -40,43 +46,19 @@ NOTE: for most transparent results, try to align the initial orientation of the 
 
 ```roslaunch curved_drilling demo_match_eef_orientation_to_marker.launch```
 
-# Pivot calibration
-```roslaunch curved_drilling demo_pivot_calibration.launch```
+# Demo: Depth to bend
 
-Currently, this will provide the location of the pivot point in the camera frame, as well as the location of the pivot point relative to the marker frame. 
+Idea here is to set the bend angle of the CM based on the current depth of the tracked tool (either via a marker on handheld unit or the insertion depth from the robot). Currently these were implemented linearly, but any function/behavior could be put in its place.
 
-The marker frame pivot point can be added to the "pivot" in the json config file for the tool. This would make the pointer tip location the new (0,0,0). I used the medtronic pointer tool, which already had a nearly (0,0,0) tip, but was a bit bent/out of spec so I adjusted it by a few mm / parts of mm if you want to look at the config file, you can see that. 
+demo_depth_to_bend.py
 
-You can pass in some other reference frame (e.g. the robot base frame, or another marker) as long as tf knows about it.
+roslaunch curved_drilling demo_depth_to_bend_handheld.launch
+roslaunch curved_drilling demo_depth_to_bend_robot.launch
 
-Also, the best reference for pivot cal is Russ' slides https://ciis.lcsr.jhu.edu/lib/exe/fetch.php?media=courses:455-655:lectures:calibration.pdf
-
-
-
-# Rot Axis Calibration
-```roslaunch curved_drilling demo_rot_axis_calibration.launch```
-
-The idea is that you want to determine where a rotation axis is relative to some base frame. I suppose this could work for anything attached to a rotating axis, but the idea was to put a marker on a tool, and then spin the tool around a fixed axis (e.g. if inserted in a hole/drill guide). The axis should be output relative to the base frame., as well as the location of the center of the circle that rotating object's origin makes. There are also some nice graphs/code for circle fitting from a source I found online (link in the code)
-
-
-
-
-
-
-
-TODO: Finish
-
-# Actuation unit using CAN
-
-Make sure CAN cable plugged in and can bus on
-
-sudo ip link set can0 up type can bitrate 1000000
-
-To help debug can stuff
-https://sgframework.readthedocs.io/en/latest/cantutorial.html
-
-roslaunch cm_actuation bigss_act_unit.launch
-
-To open up a handy gui for the unit 
-python3 roll_act_simple_ros_ui.py -n act_unit
-
+## TODO: Other demos
+* demo_arc_commands.py
+* demo_axial_insertion_tracking.py
+* demo_depth_to_bend.py
+* demo_match_eef_orientation_to_marker.py
+* demo_move_robot_slt.py
+* demo_servo_depth.py
