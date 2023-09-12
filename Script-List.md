@@ -60,11 +60,11 @@ This uses:
 * curved_drilling/code/tf_estimator_optical_tracker_location.cpp
 This uses the handeye_Y data to estimate where the camera is relative to the robot, and then closes the kinematic loop for any new tracker body the camera sees
 * curved_drilling/scripts/utility_estimate_eef_from_optical_cal.py
-This uses handeye_X to show you where the optical tracker detects the end-effector of the robot to be. This can be compared to where the robot thinks its end effector is to determine how good the handeye is
-* 
+This uses handeye_X to show you where the optical tracker detects the end-effector of the robot to be. This can be compared to where the robot thinks its end effector is to determine how good the handeye is as you can detect the error between the robot FK and the FK using the handeye cal using some method such as ```rosrun tf_echo ur_eef ur_eer_from_optical```
 
-Additionally, you can check to see how the EEF location of the robot from its own forward kinematics compares to that estimated from the handeye matrices and optical tracker collection
-\curved_drilling/scripts/utility_estimate_eef_from_optical_cal.py
+All of these transformations go to tf , which can be easily viewed in rviz.
+
+
 
 cd_ros_ui.py
 cd_trajgen.py
