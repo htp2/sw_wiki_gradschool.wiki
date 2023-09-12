@@ -30,7 +30,7 @@ To use this, follow the instructions that print out to the commandline. You will
 
 You don't need to start up the robot, etc. so this launch file is much simpler, but the instructions will otherwise be the same.
 
-NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an older file with some hardcoded values as compared to the more general rot_axis_calibration launch which uses utility_rot_axis_calibration.py which has a better input arg interface for general use. This could be changed to just use the same utility_rot_axis_calibration.py file with a little bit of work
+NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an older file with some hardcoded values as compared to the more general rot_axis_calibration launch which uses utility_rot_axis_calibration.py which has a better input arg interface for general use. Such an input arg interface could be added like that in utility_rot_axis_calibration.py file with a little bit of work. The difference is that the insertion_axis_calibration, after calibrating will begin to output the depth of the optical tracker marker relative to the point where the rotation axis calibration occurred. Instead, utility_rot_axis_calibration just outputs the vector and point to be used in another script.
 
 
 # Continuum Manipulator Freespace
