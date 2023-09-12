@@ -1,4 +1,7 @@
+# Move Continuum Manipulator Using Optical Tracker
+
 curved_drilling/scripts/demo_atracsys_to_bend_pos.py
+
 curved_drilling/scripts/demo_atracsys_to_bend_vel.py
 
 These two scripts have corresponding launch files:
