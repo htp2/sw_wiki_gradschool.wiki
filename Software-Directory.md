@@ -15,7 +15,7 @@ https://github.com/htp2/constraintControllerLite
 Wrapping for the constraint controller to make implementation of new constraints and bridging of functionality to ROS more understandable to users. Allows for the configuration of constraints via a JSON file and for the specification of members that are exposed to ROS via provided interfaces.
 NOTE: This has been ported into sawConstraintController devel branch https://github.com/jhu-saw/sawConstraintController
 
-*AMBF Volume Util Plugin for 3D Slicer: 
+* AMBF Volume Util Plugin for 3D Slicer: 
 https://github.com/htp2/ambf_util_slicer_plugin
 Utilities for exporting volumes and markers from 3D Slicer to a format that can be read by the AMBF Simulator and various volumetric plugins for the AMBF Simulator. Helped to align AMBF representation to clinical standards and drastically improves usability of volumes or features from clinical images in the simulator.
 
