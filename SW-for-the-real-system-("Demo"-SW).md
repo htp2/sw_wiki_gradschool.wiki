@@ -57,8 +57,21 @@ roslaunch curved_drilling demo_depth_to_bend_robot.launch
 
 ## TODO: Other demos
 * demo_arc_commands.py
-* demo_axial_insertion_tracking.py
-* demo_depth_to_bend.py
-* demo_match_eef_orientation_to_marker.py
-* demo_move_robot_slt.py
+
+Basically g-code for go to a depth, go to bend, etc. can put a button interrupt from joystick in there as well 
+
 * demo_servo_depth.py
+
+Same as above except we can set cartesian velocity on depth, useful for having parts of traj be faster than others (e.g. peck drilling)
+
+* demo_axial_insertion_tracking.py
+TODO: did I use this?
+
+
+* demo_match_eef_orientation_to_marker.py
+
+Simple demo to get the end-effector of robot to follow the orientation of some marker body, which you can have someone pivot around and have the robot follow. Pretty safe since only orientation should change
+
+* demo_move_robot_slt.py
+
+
