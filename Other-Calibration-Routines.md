@@ -32,6 +32,12 @@ You don't need to start up the robot, etc. so this launch file is much simpler, 
 
 NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an older file with some hardcoded values as compared to the more general rot_axis_calibration launch which uses utility_rot_axis_calibration.py which has a better input arg interface for general use. Such an input arg interface could be added like that in utility_rot_axis_calibration.py file with a little bit of work. The difference is that the insertion_axis_calibration, after calibrating will begin to output the depth of the optical tracker marker relative to the point where the rotation axis calibration occurred. Instead, utility_rot_axis_calibration just outputs the vector and point to be used in another script.
 
+# Manually find robot straight line
+utility_train_robo_slt.py
+
+follow instructions from the terminal. Basically, you will manually move the robot over a straight line (e.g. with some attached tool passing through a guide). A line will be fit and the vector and point in the robot base frame that defines this will be output for you to use in other scripts. 
+
+NOTE: The graph does not have equal length scales, so be mindful of that if the fit looks bad :)
 
 # Continuum Manipulator Freespace
 utility_cm_freespace_calibration.py
