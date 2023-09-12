@@ -28,29 +28,8 @@ Cartesian and joint level commands and info are exposed to ros topics using the 
 NOTE: On the newer e-series robots, the robot state information will always be able to be read and published no matter the robot mode, however, in order to issue commands to the robot, it must be in the Remote Control mode (as opposed to "local") which can be set via the teach pendant. If you change the mode, you likely will need to restart the ROS node.
 
 # Handeye calibration
-The handeye routine utilizes an axxb solver from (I think?) Ryan Murphy, it's also had some work by (Shahriar?/Rachel?) to make it more "friendly" (it uses Eigen for some of the calculations internally.) As such, the routine runs in c++. There's a launch file that will run it for you. You might need to change hardcoded names, num markers, etc. in the launch file. It will prompt you to move the robot around manually, and collect data at each point. A file handeye_X.txt and handeye_data.txt are created. X gives you the transformation from robot eef to the tool marker. 
 
-Thanks to work by Yaqian (Lucy) Chen, there is an option to reload the data and re-run the handeye routine and/or add data. This also lets you manually remove bad data points.
-```roslaunch curved_drilling demo_handeye_calibration.launch```
-
-These files are also useful for calculating the "Y" matrix. Another script Lucy developed can be run as below. The "Y" matrix points from the robot base to the optical base marker
-
-```python3 /home/henry/bigss/catkin_ws/src/bigss_spine/spine_python/base_marker_calibration_read_from_datatxt.py <config_directory>```
-
-How to check your work? You can visualize the frames in rviz
-rosrun rviz rviz
-Change Fixed Frame to base and turn on TF
-
-start robot and atracsys
-
-show robot eef relative to base (just makes a tf static transform from the ur topic):
-```python3 /home/bigss/BIGSS/catkin_ws/src/curved_drilling/scripts/utility_measured_cp_to_tf.py -n /bayview_ur10e/measured_cp```
-
-show where camera, tool_marker, base_marker are relative to base (i.e. in robot frame): Also shows where the ur_eef is estimated to be based on the optical tracker measurements and handeye only (you can compare to that from the FK above)
-
-```roslaunch curved_drilling demo_estimate_camera_location_from_cal.launch ```
-
-Note: This is also super handy for debugging anytime because it also visualizes where the computer thinks the camera is in the scene!!
+[Handeye Calibration](https://github.com/htp2/sw_wiki_gradschool/wiki/Handeye-Calibration)
 
 # Demo: Match / Follow EEF orientation to marker orientation
 The idea here is to show an integration of the robot and optical tracker, it also requires handeye calibration to be completed. You will choose a marker body to act as the "goal" orientation for the robot, and then the robot will try to match that orientation as you move it around. The position will not move. 
