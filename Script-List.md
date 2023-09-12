@@ -1,0 +1,78 @@
+TODO: Put into the real sw later
+
+# Everything related to handeye calibration:
+
+We are looking at code in the ```curved_drilling``` repository: https://git.lcsr.jhu.edu/bigss/curved_drilling
+
+If you cannot find it, you might need to look in ```simple_handoff``` branch (though it should eventually be pushed to main
+
+## Calibration data collection
+```/code/handeye_calibration.cpp```
+This is a cpp file bc it uses a AXXB solver from work of Ryan Murphy et al. that used to live in BIGSS util.
+
+This doesn't use the BOOST commandline arg program options, but just uses
+
+```
+    const std::string base_marker_topicname   = argv[1];
+    const std::string tool_marker_topicname   = argv[2];
+    const std::string robot_topicname         = argv[3];
+    const std::string output_dir              = argv[4];
+```
+The assumption is that you will use an optical tracker (e.g. the atracsys/polaris) where base_marker_topicname refers to an optical marker rigidly attached to the base of the robot, and the tool marker is rigidly attached to the end effector. There is a launch file for example 
+
+```roslaunch curved_drilling demo_handeye_calibration.launch```
+
+Essentially, you start this, it will have a commandline interface asking you to indicate if you want to collect points, reuse previous data, etc. Lucy did some great work allowing the data to be loaded/saved between sessions which lets you e.g. combine multiple collections or manually remove bad data. 
+
+Collect many points, then run the fit routine to get the matrix "X" which solves the handeye AX=XB problem where X is the transformation from robot end-effector to the tool marker.
+
+### Output:
+handeye_X.txt
+This is a transformation matrix expressed as [R p] as space/tab separated values that represents the robot end effector to tool marker frames
+
+## Getting the base transformation matrix
+You probably also will want the "Y" matrix. i.e. the transformation from the robot base to the base marker. You can do this as a separate data collection using ```scripts/base_marker_calibration.py``` but the easiest way will be to use ```/home/bigss/BIGSS/catkin_ws/src/curved_drilling/scripts/utility_calculate_handeyeY_from_saved_data.py ```
+This just computes an estimate for Y from the data you collect using the haneye_calibration routine above.
+
+Really, at some point, someone should just integrate these two features into a single script.
+
+scripts:
+base_marker_calibration.py
+A quick way to approximate the transform from UR base frame to a marker attached to UR base, already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF. This requires you to collect new data. 
+
+```curved_drilling/scripts/utility_calculate_handeyeY_from_saved_data.py```
+A quick way to approximate the transform from UR base frame to a marker attached to UR base already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF Much of this code was written by Yaqian Chen, based on some scripts by Henry Phalen"""
+### Output
+handeye_Y.txt
+This is a transformation matrix expressed as [R p] as space/tab separated values that represents the transformation between the robot base to base marker frames
+
+## Using / Testing Handeye Values
+I made some scripts that allow you to "close the loop" using the handeye_Y transformation to put any newly tracked marker in the same reference frame as the robot. 
+
+
+Additionally, you can check to see how the EEF location of the robot from its own forward kinematics compares to that estimated from the handeye matrices and optical tracker collection
+
+
+cd_ros_ui.py
+cd_trajgen.py
+demo_arc_commands.py
+demo_atracsys_to_bend_pos.py
+demo_atracsys_to_bend_vel.py
+demo_axial_insertion_tracking.py
+demo_depth_to_bend.py
+demo_match_eef_orientation_to_marker.py
+demo_move_robot_slt.py
+demo_roll_eef.py
+demo_servo_depth.py
+demo_ur10e_line.py
+free_space_calibration.py
+insertion_axis_calibration.py
+misc_handoff_notes.md
+utility_calculate_handeyeY_from_saved_data.py
+utility_cm_freespace_calibration.py
+utility_estimate_eef_from_optical_cal.py
+utility_joy_to_depth_vel.py
+utility_measured_cp_to_tf.py
+utility_pivot_calibration.py
+utility_rot_axis_calibration.py
+utility_train_robo_slt.py
