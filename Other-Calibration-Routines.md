@@ -12,6 +12,8 @@ To use this, follow the instructions that print out to the commandline. It shoul
 
 With the atracsys, you can put the output pivot value (i.e. the vector from the tool marker origin to the pivot point) into the ini/json file for that tool as the "pivot" value, which will then shift the reported origin of the marker to be at the pivot point of the tool (i.e. at its tip).
 
+NOTE: You can use **_any_** frame that tf knows about (as long as it is connected to the optical tracker marker) as the base. So if you have done handeye and use e.g. the demo_estimate_camera_location_from_cal.launch utilities, you can find a pivot point in the robot base frame.
+
 # Rotation Axis
 utility_rot_axis_calibration.py
 
