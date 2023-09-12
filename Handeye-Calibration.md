@@ -8,7 +8,8 @@ If you cannot find it, you might need to look in ```simple_handoff``` branch (th
 
 ## Calibration data collection
 ```/code/handeye_calibration.cpp```
-This is a cpp file bc it uses a AXXB solver from work of Ryan Murphy et al. that used to live in BIGSS util.
+
+The handeye routine utilizes an AX=XB solver that used to live in ```bigss/util``` from (I think?) Ryan Murphy, it's also had some work by (Shahriar?/Rachel?) to make it more "friendly" (it uses Eigen for some of the calculations internally.) As such, the routine runs in c++. There's a launch file that will run it for you. You might need to change hardcoded names, num markers, etc. in the launch file. It will prompt you to move the robot around manually, and collect data at each point. A file handeye_X.txt and handeye_data.txt are created. X gives you the transformation from robot eef to the tool marker. 
 
 This doesn't use the BOOST commandline arg program options, but just uses
 
@@ -25,6 +26,8 @@ The assumption is that you will use an optical tracker (e.g. the atracsys/polari
 Essentially, you start this, it will have a commandline interface asking you to indicate if you want to collect points, reuse previous data, etc. Lucy did some great work allowing the data to be loaded/saved between sessions which lets you e.g. combine multiple collections or manually remove bad data. 
 
 Collect many points, then run the fit routine to get the matrix "X" which solves the handeye AX=XB problem where X is the transformation from robot end-effector to the tool marker.
+
+Thanks to work by Yaqian (Lucy) Chen, there is an option to reload the data and re-run the handeye routine and/or add data. This also lets you manually remove bad data points.
 
 ### Output:
 handeye_X.txt
@@ -64,31 +67,6 @@ This uses handeye_X to show you where the optical tracker detects the end-effect
 
 * utility_measured_cp_to_tf.py puts the outputs of the universal robot FK in tf for ease of comparison with atracsys/polaris (which do this by default)
 
-
 All of these transformations go to tf , which can be easily viewed in rviz.
 
-
-
-cd_ros_ui.py
-cd_trajgen.py
-demo_arc_commands.py
-demo_atracsys_to_bend_pos.py
-demo_atracsys_to_bend_vel.py
-demo_axial_insertion_tracking.py
-demo_depth_to_bend.py
-demo_match_eef_orientation_to_marker.py
-demo_move_robot_slt.py
-demo_roll_eef.py
-demo_servo_depth.py
-demo_ur10e_line.py
-free_space_calibration.py
-insertion_axis_calibration.py
-misc_handoff_notes.md
-utility_calculate_handeyeY_from_saved_data.py
-utility_cm_freespace_calibration.py
-utility_estimate_eef_from_optical_cal.py
-utility_joy_to_depth_vel.py
-utility_measured_cp_to_tf.py
-utility_pivot_calibration.py
-utility_rot_axis_calibration.py
-utility_train_robo_slt.py
+Note: This is also super handy for debugging anytime because it also visualizes where the computer thinks the camera is in the scene!!
