@@ -32,16 +32,17 @@ This is a transformation matrix expressed as [R p] as space/tab separated values
 
 ## Getting the base transformation matrix
 You probably also will want the "Y" matrix. i.e. the transformation from the robot base to the base marker. You can do this as a separate data collection using ```scripts/base_marker_calibration.py``` but the easiest way will be to use ```/home/bigss/BIGSS/catkin_ws/src/curved_drilling/scripts/utility_calculate_handeyeY_from_saved_data.py ```
-This just computes an estimate for Y from the data you collect using the haneye_calibration routine above.
+This just computes an estimate for Y from the data you collect using the handeye_calibration routine above.
 
 Really, at some point, someone should just integrate these two features into a single script.
 
 scripts:
 base_marker_calibration.py
-A quick way to approximate the transform from UR base frame to a marker attached to UR base, already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF. This requires you to collect new data. 
+A quick way to approximate the transform from robot base frame to a marker attached to robot base, already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF. This requires you to collect new data. You should really use the below, if you have the handeye data saved. However, this script is nice to maintain b/c it allows you to calculate the approx. transformation over several collections of any two collected frames. For example, I used it at times to get a more robust estimate between the tool marker frame and the marker body used for free space calibration of the CM at its straight configuration. 
 
 ```curved_drilling/scripts/utility_calculate_handeyeY_from_saved_data.py```
-A quick way to approximate the transform from UR base frame to a marker attached to UR base already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF Much of this code was written by Yaqian Chen, based on some scripts by Henry Phalen"""
+A quick way to approximate the transform from UR base frame to a marker attached to UR base already knowing the hand-eye calibration matrix between the UR EEF and a marker attached to UR EEF Much of this code was written by Yaqian (Lucy) Chen, based on some scripts by Henry Phalen
+
 ### Output
 handeye_Y.txt
 This is a transformation matrix expressed as [R p] as space/tab separated values that represents the transformation between the robot base to base marker frames
