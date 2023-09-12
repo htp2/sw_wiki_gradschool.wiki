@@ -4,7 +4,7 @@
 # Pivot
 utility_pivot_calibration.py
 
-```roslaunch curved_drilling demo_pivot_calibration.launch```
+```roslaunch curved_drilling utility_pivot_calibration.launch```
 
 This will use the optical tracker (e.g. atracsys). In the launch file you can specify the base and tool transform topic names and an output directory. The output will provide the location of the pivot point in the base frame as well as the vector from the tool transform to the pivot point. 
 
