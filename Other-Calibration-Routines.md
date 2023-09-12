@@ -1,0 +1,26 @@
+# Handeye
+[Handeye Calibration](https://github.com/htp2/sw_wiki_gradschool/wiki/Handeye-Calibration)
+
+# Pivot
+utility_pivot_calibration.py
+
+```roslaunch curved_drilling demo_pivot_calibration.launch```
+
+This will use the optical tracker (e.g. atracsys). In the launch file you can specify the base and tool transform topic names and an output directory. The output will provide the location of the pivot point in the base frame as well as the vector from the tool transform to the pivot point. 
+
+To use this, follow the instructions that print out to the commandline. It should ask you to press a button to start collection. Then pivot the marker tool about a single point in the workspace.
+
+# Rotation Axis
+utility_rot_axis_calibration.py
+
+```roslaunch curved_drilling utility_rot_axis_calibration.launch```
+Starts the robot and atracsys, assumes you have handeye_Y. You can specify the optical marker that will be rotating with -t and the frame you want the rotation axis relative to with -b. Output will provide a vector and point. The vector is a normal vector that defines the direction of the rotation axis. The point denotes a point on the axis (the circle center that the rotation is around). 
+
+To use this, follow the instructions that print out to the commandline. You will rotate some body with an optical tracker marker attached about an axis. The rotation does not need to be full. A circle will be fit and visualized. You may need to close graphs to continue.
+
+```roslaunch curved_drilling utility_rot_axis_calibration_handheld.launch```
+
+You don't need to start up the robot, etc. so this launch file is much simpler, but the instructions will otherwise be the same.
+
+
+# Continuum Manipulator Freespace
