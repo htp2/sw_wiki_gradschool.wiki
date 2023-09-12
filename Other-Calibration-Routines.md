@@ -19,6 +19,8 @@ NOTE: You can use **_any_** frame that tf knows about (as long as it is connecte
 # Rotation Axis
 utility_rot_axis_calibration.py
 
+NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an older file with some hardcoded values as compared to the more general rot_axis_calibration launch which uses utility_rot_axis_calibration.py which has a better input arg interface for general use.
+
 ```roslaunch curved_drilling utility_rot_axis_calibration.launch```
 Starts the robot and atracsys, assumes you have handeye_Y. You can specify the optical marker that will be rotating with -t and the frame you want the rotation axis relative to with -b. Output will provide a vector and point. The vector is a normal vector that defines the direction of the rotation axis. The point denotes a point on the axis (the circle center that the rotation is around). 
 
