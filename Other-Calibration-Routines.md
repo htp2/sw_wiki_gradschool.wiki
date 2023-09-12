@@ -34,3 +34,11 @@ NOTE: the handheld launch file uses insertion_axis_calibration.py, which is an o
 
 
 # Continuum Manipulator Freespace
+utility_cm_freespace_calibration.py
+
+```roslaunch curved_drilling demo_cm_freespace_calibration.launch```
+
+Follow the printed instructions in the commandline. Recommended to use the auto mode.
+
+This will bend the CM tip over several iterations (as set in the "auto" inside), moves a bit, collects optical tracker data (from a marker on the tip relative to one stationary e.g. on the actuation unit). Will ultimately output a calibration matrix that corresponds to the 3rd order polynomial fitting from bend motor input ("l") to pose in the bend plane ("x","z","th_y")
+
