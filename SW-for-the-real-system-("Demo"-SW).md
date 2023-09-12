@@ -10,6 +10,7 @@ As of writing the newest version of the code was in a branch called simple_hando
 
 ## Continuum Manipulator (CM) Actuation
 We will control the actuation unit (as well as the roll actuator if desired) via a CAN serial interface. See this page:
+https://github.com/htp2/sw_wiki_gradschool/wiki/CAN-Interface-(CM-actuation)
 
 ## Optical Tracker
 See this page:
