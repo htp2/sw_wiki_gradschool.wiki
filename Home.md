@@ -1,6 +1,8 @@
 # Software Directory
 [[Software Directory]]
 
+[SW for the real system ("Demo" SW)](https://github.com/htp2/sw_wiki_gradschool/wiki/SW-for-the-real-system-(%22Demo%22-SW))
+
 # Tips / Tricks / Thoughts / Lessons Learned
 [About Commandline Args](https://github.com/htp2/sw_wiki_gradschool/wiki/About-Commandline-Args)
 
