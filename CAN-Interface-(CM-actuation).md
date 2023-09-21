@@ -27,3 +27,10 @@ Note: you will likely need to pass in the correct namespace for the actuator you
 One way to get the actuation unit running (with the gui) is with 
 
 ```roslaunch curved_drilling demo_act_unit_w_gui.launch ```
+
+## Network Interface
+
+CAN devices are exposed as network devices in Linux, and can be found via
+
+'''ip a '''
+
