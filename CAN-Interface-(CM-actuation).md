@@ -34,3 +34,7 @@ CAN devices are exposed as network devices in Linux, and can be found via
 
 ```ip a```
 
+Unlike traditional network adapters (ethernet, wifi), CAN interfaces are not enabled (brought up) upon computer startup.  The following command brings up the can0 interface at a bit rate of 1 Mbps, which allows it to be accessed by the code.
+
+```sudo ip link set can0 up type can bitrate 1000000```
+
