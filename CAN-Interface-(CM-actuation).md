@@ -32,5 +32,5 @@ One way to get the actuation unit running (with the gui) is with
 
 CAN devices are exposed as network devices in Linux, and can be found via
 
-'''ip a '''
+```ip a```
 
